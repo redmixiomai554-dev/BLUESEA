@@ -1,0 +1,2 @@
+# BLUESEA
+Verivikasi akun

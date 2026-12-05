@@ -2,103 +2,86 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verifikasi Member ALYACHAN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERIFIKASI ALYACHAN</title>
 <style>
-:root{--bg:#020617;--card:#0b1226;--line:#1e3a8a;--accent:#60a5fa;--accent2:#2563eb;--text:#f1f5f9;--muted:#94a3b8;--err:#f87171;--ok:#4ade80}
-*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
-body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px;background:radial-gradient(circle at 50% 0,#10224f 0,var(--bg) 60%)}
-.wrap{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
-.logo{width:54px;height:54px;margin:0 auto 10px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:28px}
-h1{font-size:20px;margin:0 0 4px}h1 span{color:var(--accent)}
-p.sub{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5}
-label{display:block;text-align:left;font-size:12px;font-weight:700;margin:10px 0 4px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1a3a;color:var(--text);font-size:16px;outline:none}
-input:focus{border-color:var(--accent)}
-.hint{text-align:left;font-size:11px;color:var(--muted);margin-top:3px}
-button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent));color:#fff;font-weight:800;font-size:14px;cursor:pointer}
-button:disabled{opacity:.6}
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-#msg{min-height:18px;margin-top:12px;font-size:13px;line-height:1.4}
-#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
-.done{display:none}.done h2{font-size:18px;margin:8px 0}.done .u{display:inline-block;background:#0f1a3a;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:800;margin:6px 0 12px}
-.steps{text-align:left;font-size:13px;color:var(--muted);line-height:1.6;padding-left:18px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:18px 14px 40px}
+.card{width:100%;max-width:460px;background:#0b1226;border:1px solid rgba(59,130,246,.35);border-radius:24px;padding:28px 22px 26px;margin-top:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.icon{width:72px;height:72px;margin:0 auto 16px;background:linear-gradient(135deg,#3b82f6,#60a5fa);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px}
+h1{text-align:center;font-size:26px;letter-spacing:.5px}
+h1 span{color:#3b82f6}
+.sub{text-align:center;color:#94a3b8;font-size:14px;line-height:1.6;margin:10px 8px 24px}
+label{display:block;font-size:15px;font-weight:800;margin:18px 0 8px}
+input{width:100%;padding:16px 16px;border-radius:14px;border:1px solid rgba(59,130,246,.45);background:#101a36;color:#fff;font-size:17px;outline:none}
+input::placeholder{color:#64748b}
+input:focus{border-color:#3b82f6}
+.hint{font-size:13px;color:#94a3b8;margin-top:7px}
+button{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,#2563eb,#60a5fa);color:#fff;font-size:17px;font-weight:900;margin-top:26px;cursor:pointer}
+button:disabled{background:#475569;cursor:not-allowed}
+.hasil{margin-top:16px;border-radius:14px;padding:14px;font-size:14px;line-height:1.7;display:none}
+.hasil.ok{background:rgba(22,163,74,.22);border:1px solid #16a34a;display:block}
+.hasil.err{background:rgba(220,38,38,.22);border:1px solid #dc2626;display:block}
+.foot{margin-top:18px;text-align:center;font-size:12px;color:#64748b;line-height:1.7}
+.foot b{color:#fbbf24}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="formBox">
-    <div class="logo">🚀</div>
-    <h1>VERIFIKASI <span>ALYACHAN</span></h1>
-    <p class="sub">Daftar dulu di sini supaya akunmu bisa dipakai login di aplikasi.</p>
-    <label for="u">Username</label>
-    <input id="u" autocomplete="username" autocapitalize="characters" maxlength="16" placeholder="Contoh: ALBY_01">
-    <div class="hint">3–16 karakter: huruf, angka, atau _</div>
-    <label for="p">PIN / Password</label>
-    <input id="p" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter">
-    <label for="p2">Ulangi PIN / Password</label>
-    <input id="p2" type="password" autocomplete="new-password" placeholder="Ketik ulang">
-    <button id="btn" onclick="daftar()">Daftar &amp; verifikasi</button>
-    <div id="msg" role="status"></div>
-  </div>
-  <div id="doneBox" class="done">
-    <div class="logo">✅</div>
-    <h2>Verifikasi berhasil</h2>
-    <div class="u" id="doneUser"></div>
-    <p class="sub" id="doneExp" style="margin-bottom:10px"></p>
-    <ol class="steps">
-      <li>Buka aplikasi ALYACHAN.</li>
-      <li>Login dengan username dan PIN yang tadi kamu buat.</li>
-    </ol>
-  </div>
-</div>
-<script>
-// Ganti kalau database-nya beda
-var DB_URL='https://bluvchat-default-rtdb.firebaseio.com';
-var NODE='alyachan_members';
-var RESERVED=['BLUES','ADMIN','STAFF','DEV','SYSTEM','ALYACHAN'];
+<div class="card">
+  <div class="icon">🚀</div>
+  <h1>VERIFIKASI <span>ALYACHAN</span></h1>
+  <p class="sub">Daftar dulu di sini supaya akunmu bisa dipakai login di aplikasi.</p>
 
-function $(id){return document.getElementById(id)}
-function setMsg(t,c){var m=$('msg');m.textContent=t;m.className=c||''}
-function randHex(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
-async function hashPin(pin,salt){
-  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pin));
-  return Array.from(new Uint8Array(buf)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
+  <label>Username</label>
+  <input id="u" placeholder="Contoh: ALBY_01" autocomplete="off">
+  <div class="hint">3&ndash;16 karakter: huruf, angka, atau _</div>
+
+  <label>PIN / Password</label>
+  <input id="p1" type="password" placeholder="Minimal 6 karakter">
+
+  <label>Ulangi PIN / Password</label>
+  <input id="p2" type="password" placeholder="Ketik ulang">
+
+  <button id="btn" onclick="daftar()">Daftar &amp; verifikasi</button>
+  <div class="hasil" id="hasil"></div>
+
+  <p class="foot">Akun aktif <b>15 hari</b> sejak verifikasi berhasil.<br>Login di APK pakai username + PIN yang kamu buat di sini.</p>
+</div>
+
+<script>
+var WEBDB='https://script.google.com/macros/s/AKfycbxAinGzHCJC5ynM4mm_OMp-0wxFm99spj29NPWFX03VlQgH6YjNXjOJrm2Gd7C_k64k/exec';
+
+function tampil(msg, ok){
+  var h=document.getElementById('hasil');
+  h.className='hasil '+(ok?'ok':'err');
+  h.innerHTML=msg;
 }
-async function daftar(){
-  var u=$('u').value.trim().toUpperCase(),p=$('p').value,p2=$('p2').value;
-  if(!/^[A-Z0-9_]{3,16}$/.test(u)){setMsg('Username 3–16 karakter, hanya huruf, angka, atau _.','err');return}
-  if(RESERVED.indexOf(u)>=0){setMsg('Username ini tidak boleh dipakai.','err');return}
-  if(p.length<6){setMsg('PIN minimal 6 karakter.','err');return}
-  if(p!==p2){setMsg('PIN dan ulangannya tidak sama.','err');return}
-  if(!window.crypto||!crypto.subtle){setMsg('Buka halaman ini lewat https supaya bisa verifikasi.','err');return}
-  var btn=$('btn');btn.disabled=true;setMsg('Memeriksa username...','');
-  var url=DB_URL+'/'+NODE+'/'+u+'.json';
-  try{
-    var r=await fetch(url);
-    if(r.status===401||r.status===403){setMsg('Database menolak akses. Cek rules Firebase-nya.','err');btn.disabled=false;return}
-    if(!r.ok)throw new Error('cek '+r.status);
-    var ex=await r.json();
-    if(ex!==null&&!(ex.exp&&ex.exp<Date.now())){setMsg('Username sudah dipakai, coba yang lain.','err');btn.disabled=false;return}
-    // kalau ada akun lama yang sudah EXP, otomatis dihapus (ditimpa akun baru)
-    setMsg('Menyimpan akun...','');
-    var salt=randHex(8);
-    var exp=Date.now()+15*864e5;
-    var data={hash:await hashPin(p,salt),salt:salt,role:'member',exp:exp,createdAt:Date.now(),verified:true};
-    var w=await fetch(url,{method:'PUT',body:JSON.stringify(data)});
-    if(w.status===401||w.status===403){setMsg('Gagal menyimpan: username mungkin baru saja dipakai, atau rules database menolak.','err');btn.disabled=false;return}
-    if(!w.ok)throw new Error('simpan '+w.status);
-    $('formBox').style.display='none';
-    $('doneUser').textContent=u;
-    $('doneExp').textContent='Aktif 15 hari, sampai '+new Date(exp).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-    $('doneBox').style.display='block';
-  }catch(e){
-    setMsg('Gagal terhubung ke database. Cek koneksi lalu coba lagi.','err');
-    btn.disabled=false;
-  }
+
+function daftar(){
+  var u=document.getElementById('u').value.trim().toUpperCase();
+  var p1=document.getElementById('p1').value;
+  var p2=document.getElementById('p2').value;
+  if(!/^[A-Z0-9_]{3,16}$/.test(u)){ tampil('Username harus 3-16 karakter: huruf, angka, atau _ aja.', false); return; }
+  if(p1.length<6){ tampil('PIN / Password minimal 6 karakter.', false); return; }
+  if(p1!==p2){ tampil('PIN-nya beda! Ketik ulang PIN yang sama di kedua kolom.', false); return; }
+  var btn=document.getElementById('btn');
+  btn.disabled=true; btn.innerText='Mendaftar...';
+  var url=WEBDB+'?action=register&username='+encodeURIComponent(u)+'&password='+encodeURIComponent(p1)+'&expDays=15';
+  fetch(url).then(function(r){ return r.json(); }).then(function(d){
+    btn.disabled=false; btn.innerText='Daftar & verifikasi';
+    if(d && d.ok){
+      var sampai=new Date(Date.now()+15*86400000).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+      tampil('✅ <b>Verifikasi berhasil '+u+'</b><br>Aktif <b>15 hari</b>, sampai <b>'+sampai+'</b><br><br>Silakan login di APK dengan username + PIN yang tadi kamu buat.', true);
+    } else if(d && (d.message||'').toLowerCase().indexOf('udah ada')>=0){
+      tampil('ℹ️ Akun <b>'+u+'</b> udah terdaftar sebelumnya.<br>Langsung aja login di APK dengan username + PIN kamu.', true);
+    } else {
+      tampil('❌ '+(d && d.message ? d.message : 'Gagal verifikasi, coba lagi.'), false);
+    }
+  }).catch(function(){
+    btn.disabled=false; btn.innerText='Daftar & verifikasi';
+    tampil('❌ Database web ga bisa dihubungi. Cek internet kamu, terus coba lagi.', false);
+  });
 }
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&$('formBox').style.display!=='none')daftar()});
 </script>
 </body>
 </html>

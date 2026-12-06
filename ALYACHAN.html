@@ -1201,7 +1201,7 @@ renderMp3List();
 
 <script>
 /* === AI ONLY === */
-var AI_API_URL="https://script.google.com/macros/s/AKfycbxA7ebGI_OeLjLWy7gnTxIUv-_ut-743gL06OboaeldYnDnQRcF3gLR7rcKpiBpWWoQ/exec";
+var AI_API_URL="https://script.google.com/macros/s/AKfycbyo9b9eQecwg5iNFdsyLQvOcELWFpnwkHWpPQhSoAeJKvzHDLYatI9H6YYoX_dZCFw/exec";
 var AI_CHAT_OPENED=false;
 function aiChatOn(){ try{ if(typeof DB!=='undefined' && DB.aiChatOn===false) return false; }catch(e){} return true; }
 function setAIChat(on){ try{ DB.aiChatOn=!!on; if(typeof save==='function') save(); }catch(e){} refreshAIBubble(); try{ alert('AI Chat '+(on?'ON - AI bakal bales chat':'OFF - Gelembung tetep ada, tapi AI ga bales dulu')); }catch(e){} }

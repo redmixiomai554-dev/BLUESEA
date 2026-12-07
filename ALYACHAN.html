@@ -1355,4 +1355,87 @@ function bukaStory(id){ var st=(DB.stories||[]).find(function(x){return x.id===i
 function tutupStory(){ var v=document.getElementById('storyViewer'); if(v) v.classList.remove('open'); var med=document.getElementById('storyViewMedia'); if(med) med.innerHTML=''; _storyBukaId=null; }
 function hapusStory(){ if(!_storyBukaId) return; if(!confirm('Hapus story ini?')) return; DB.stories=(DB.stories||[]).filter(function(x){return x.id!==_storyBukaId;}); if(typeof save==='function') save(); tutupStory(); renderStories(); }
 </script>
+
+<script>
+/* === FIX: suara background mati pas film jalan (nobar / film biasa) === */
+(function(){
+  var bgWasPlaying=false;
+  function bgVideo(){return document.getElementById('bgVideo');}
+  function filmAktif(){
+    try{
+      var nb=document.getElementById('nobarPlayer');
+      if(nb && nb.src && nb.src.indexOf('about:blank')<0 && nb.src.length>10) return true;
+      // film biasa = player YT lagi tampil + sumbernya film/nobar
+      var w=document.getElementById('ytPlayerWrap');
+      var f=document.getElementById('ytPlayer');
+      if(typeof SUMBER!=='undefined' && (SUMBER==='film'||SUMBER==='nobar') && w && w.style.display!=='none' && f && f.src && f.src.indexOf('about:blank')<0 && f.src.length>10) return true;
+      return false;
+    }catch(e){return false;}
+  }
+  function matikanBg(){
+    var v=bgVideo();
+    if(v){ try{ if(!v.paused) bgWasPlaying=true; v.pause(); }catch(e){} v.muted=true; }
+    var a=document.getElementById('audioMusik');
+    // musik MP3/YT jangan ikut bunyi bareng film — pause aja, ga auto-resume (biar user play manual)
+    try{ if(a && !a.paused) a.pause(); }catch(e){}
+    try{ if(typeof musikOn!=='undefined' && musikOn){ musikOn=false; if(typeof setStatus==='function') setStatus('PAUSED'); } }catch(e){}
+  }
+  function nyalakanBgLagi(){
+    var v=bgVideo();
+    if(!v) return;
+    // jangan nyalain kalau film masih jalan
+    if(filmAktif()) return;
+    try{
+      v.muted=false;
+      var pr=v.play();
+      if(pr && pr.catch) pr.catch(function(){ v.muted=true; v.play().catch(function(){}); });
+    }catch(e){}
+  }
+  // jaga tiap 600ms: kalau film jalan -> paksa bg mati, kalau film udah beres -> balikin bg
+  setInterval(function(){
+    try{
+      if(filmAktif()){ matikanBg(); }
+      else{
+        var v=bgVideo();
+        // cuma balikin kalau bg ke-pause gara-gara film & user lagi ga di tab film/nobar yg kosong
+        if(v && v.paused && v.style.display!=='none' && typeof SUMBER!=='undefined' && SUMBER!=='film' && SUMBER!=='nobar'){
+          // jangan balikin kalau musik lagi diputar (biar ga tabrakan sama musik)
+          var a=document.getElementById('audioMusik');
+          if(!a || a.paused) nyalakanBgLagi();
+        }
+      }
+    }catch(e){}
+  },600);
+  // pas film nobar dipilih / di-render -> langsung matikan bg
+  try{
+    var _rn=typeof renderNobar!=='undefined'?renderNobar:null;
+    if(_rn) renderNobar=function(){ var r=_rn.apply(this,arguments); matikanBg(); return r; };
+  }catch(e){}
+  try{
+    var _mn=typeof mulaiNobar!=='undefined'?mulaiNobar:null;
+    if(_mn) mulaiNobar=function(){ var r=_mn.apply(this,arguments); matikanBg(); return r; };
+  }catch(e){}
+  // pas film biasa diputar lewat playTrack -> matikan bg
+  try{
+    var _pt2=typeof playTrack!=='undefined'?playTrack:null;
+    if(_pt2) playTrack=function(i){ var r=_pt2.apply(this,arguments); try{ if(typeof SUMBER!=='undefined' && (SUMBER==='film'||SUMBER==='nobar')) matikanBg(); }catch(e){} return r; };
+  }catch(e){}
+  // pas keluar nobar / stop film -> balikin bg
+  try{
+    var _nk=typeof nobarKeluar!=='undefined'?nobarKeluar:null;
+    if(_nk) nobarKeluar=function(){ var r=_nk.apply(this,arguments); setTimeout(nyalakanBgLagi,400); return r; };
+  }catch(e){}
+  try{
+    var _ss=typeof setSumber!=='undefined'?setSumber:null;
+    if(_ss) setSumber=function(s){ var r=_ss.apply(this,arguments); if(s!=='film' && s!=='nobar') setTimeout(nyalakanBgLagi,400); else matikanBg(); return r; };
+  }catch(e){}
+  // cegah resumeBg() nyalain bg pas film lagi jalan
+  try{
+    var _rb=typeof resumeBg!=='undefined'?resumeBg:null;
+    if(_rb) resumeBg=function(){ if(filmAktif()){ matikanBg(); return; } return _rb.apply(this,arguments); };
+  }catch(e){}
+  window.__filmAktif=filmAktif;
+  window.__matikanBg=matikanBg;
+})();
+</script>
 </body></html>

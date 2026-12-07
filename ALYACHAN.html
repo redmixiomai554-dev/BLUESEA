@@ -340,7 +340,7 @@ setTimeout(function(){var l=document.getElementById('loading');if(l&&l.style.dis
 </style>
 <div class="nbCard">
 <b>🎟️ Room Nobar</b>
-<div class="nbRow" style="margin-top:8px"><div id="nobarKode" style="flex:1;background:rgba(0,0,0,.4);color:#facc15;font-weight:900;font-size:22px;letter-spacing:3px;text-align:center;padding:10px;border-radius:14px">------</div><button class="nbBtn x" onclick="nobarBagikan()">📤 Bagikan</button></div>
+<div class="nbRow" style="margin-top:8px"><div id="nobarKode" style="flex:1;background:rgba(0,0,0,.4);color:#facc15;font-weight:900;font-size:22px;letter-spacing:3px;text-align:center;padding:10px;border-radius:14px">------</div><button class="nbBtn x" onclick="nobarBagikan()">📤 Bagikan</button><button class="nbBtn x" onclick="tampilQRNobar()">📷 QR</button></div><div id="nobarQRWrap" style="display:none;margin-top:10px;text-align:center;background:rgba(0,0,0,.4);border-radius:14px;padding:12px"><img id="nobarQRImg" style="width:200px;height:200px;background:#fff;border-radius:12px;padding:8px" alt="QR Nobar"><div style="font-size:12px;margin-top:6px;opacity:.9">Scan QR ini → langsung kebuka link room<br>Kode: <b id="nobarQRKode" style="color:#facc15;letter-spacing:2px"></b></div><button class="nbBtn x" style="margin-top:8px" onclick="document.getElementById('nobarQRWrap').style.display='none'">Tutup QR</button></div><div class="nbRow" style="margin-top:8px"></div>
 <div class="nbRow" style="margin-top:8px"><button class="nbBtn" style="flex:1" onclick="nobarBuatRoom()">➕ Buat Room Baru</button><button class="nbBtn x" onclick="nobarKeluar()">🚪 Keluar</button></div>
 <div class="nbRow" style="margin-top:8px"><input id="nobarKodeInput" class="nbIn" placeholder="Tempel kode atau link room" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')gabungNobarKode()"><button class="nbBtn g" onclick="gabungNobarKode()">Gabung</button></div>
 <div id="nobarStatus" style="margin-top:8px;font-size:12px;opacity:.85">Belum ada room. Buat room baru atau masukin kode temen.</div>
@@ -609,8 +609,8 @@ function renderProfile(){if(!cur)return;var u=DB.users[cur];document.getElementB
 function gantiFoto(e){if(!e.target.files||!e.target.files[0])return;var r=new FileReader();r.onload=function(){DB.users[cur].ava=r.result;save();document.getElementById('avaBig').src=r.result;document.getElementById('avatarTop').src=r.result};r.readAsDataURL(e.target.files[0])}
 function gantiPass(){var np=prompt('Masukkan password baru:');if(!np)return;DB.users[cur].pass=np;save();alert('Password diganti!')}
 function masukDariWeb(raw,p,d){var nama=d.username||raw;if(!DB.users[nama]){DB.users[nama]={pass:p,role:d.role||'member',exp:Date.now()+30*864e5,ava:'',sess:buatSessBaru(nomorBaruSess()),saldo:0,phone:''}}else{DB.users[nama].pass=p;if(d.role)DB.users[nama].role=d.role}if(DB.users[nama].loginLockUntil&&DB.users[nama].loginLockUntil>Date.now()){alert('⛔ AKUN '+nama+' DIKUNCI! Gara-gara ngirim DM yang melanggar (ejekan / data pribadi).\nGa bisa login sampe: '+new Date(DB.users[nama].loginLockUntil).toLocaleString('id-ID'));return}cur=nama;save();simpanSesiLogin();applyKota();show('chat')}
-var ALYACHAN_WEBDB_DEFAULT='https://script.google.com/macros/s/AKfycbyQTd4Aoq8RpaSSJ7uSeGVGB6lfjBOgFICGlYb16BvD33W37W91sqmCFnC8_4KCsgwF/exec';
-function getServerUrl(){try{var u=localStorage.getItem('alyachan_server_url')||'';if(!u||u.indexOf('AKfycbye1dQetNJcQ9LmEUjrym4vtJdmtNLxKWsy22wwo2ohsQU2M24ExgqvfrFZ5bY9_b9Zxg')>=0||u.indexOf('AKfycbxAinGzHCJC5ynM4mm_OMp-0wxFm99spj29NPWFX03VlQgH6YjNXjOJrm2Gd7C_k64k')>=0){u=ALYACHAN_WEBDB_DEFAULT;try{localStorage.setItem('alyachan_server_url',u)}catch(e){}}return u.replace(/\/$/,'')}catch(e){return ALYACHAN_WEBDB_DEFAULT}}
+var ALYACHAN_WEBDB_DEFAULT='https://script.google.com/macros/s/AKfycbxAinGzHCJC5ynM4mm_OMp-0wxFm99spj29NPWFX03VlQgH6YjNXjOJrm2Gd7C_k64k/exec';
+function getServerUrl(){try{var u=localStorage.getItem('alyachan_server_url')||'';if(!u||u.indexOf('AKfycbye1dQetNJcQ9LmEUjrym4vtJdmtNLxKWsy22wwo2ohsQU2M24ExgqvfrFZ5bY9_b9Zxg')>=0){u=ALYACHAN_WEBDB_DEFAULT}return u.replace(/\/$/,'')}catch(e){return ALYACHAN_WEBDB_DEFAULT}}
 function simpanServerUrl(){var v=document.getElementById('serverUrl').value.trim().replace(/\/$/,'');if(!v){alert('Isi URL web lo dulu! Contoh: https://web-lo.com');return}try{localStorage.setItem('alyachan_server_url',v)}catch(e){}var el=document.getElementById('serverInfo');if(el)el.innerText='URL Web tersimpan: '+v;alert('URL Web tersimpan! Sekarang login bakal coba nyambung ke database web dulu.')}
 function tampilServerUrl(){var el=document.getElementById('serverInfo');if(el){var u=getServerUrl();el.innerText=u?('URL Web tersimpan: '+u):'Belum ada URL Web - login pake akun lokal (BLUES / staff / admin / ALBY).'}var inp=document.getElementById('serverUrl');if(inp&&getServerUrl())inp.value=getServerUrl()}
 /* AUTO-LOGIN: HP inget akun yang terakhir login, buka APK langsung masuk.
@@ -619,7 +619,7 @@ function simpanSesiLogin(){if(!cur)return;try{localStorage.setItem('alyachan_aut
 function hapusSesiLogin(){try{localStorage.removeItem('alyachan_auto_login')}catch(e){}}
 function cobaAutoLogin(){var raw='';try{raw=localStorage.getItem('alyachan_auto_login')||''}catch(e){raw=''}if(!raw)return false;var d=null;try{d=JSON.parse(raw)}catch(e){return false}if(!d||!d.user||!DB.users[d.user]){hapusSesiLogin();return false}var u=DB.users[d.user];if(d.sess&&u.sess&&d.sess!==u.sess){hapusSesiLogin();return false}var r=u.role;if(DB.maintenance&&['vip','immortal','super corn','member'].indexOf(r)>=0)return false;if(r!=='dev'&&u.exp&&u.exp<Date.now()){hapusSesiLogin();return false}if(u.loginLockUntil&&u.loginLockUntil>Date.now()){hapusSesiLogin();return false}if(u.loginLockUntil&&u.loginLockUntil<=Date.now()){u.loginLockUntil=0;u.violating=false;if(DB.dmModerasi)DB.dmModerasi[d.user]={count:0};save();}cur=d.user;var l=document.getElementById('loading');if(l)l.style.display='none';var lg=document.getElementById('login');if(lg)lg.classList.remove('active');applyKota();show('chat');return true}
 function cariUserLogin(nama){if(DB.users[nama])return nama;var low=nama.toLowerCase();for(var k in DB.users){if(k.toLowerCase()===low)return k}return null}
-function login(){var raw=document.getElementById('u').value.trim();var p=document.getElementById('p').value;if(!raw||!p){alert('Isi Username + PIN dulu!');return}var srv=getServerUrl();if(!srv){loginLokal();return}var srvBase=srv.replace(/\/$/,'');var q=srvBase+(srvBase.indexOf('?')>=0?'&':'?')+'action=login&username='+encodeURIComponent(raw)+'&password='+encodeURIComponent(p);fetch(q).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){masukDariWeb(raw,p,d);return}var msg=(d&&d.message)||'Username / PIN salah di database web';/* fallback: akun lama yg masih di DB lama */var oldDb='https://script.google.com/macros/s/AKfycbxAinGzHCJC5ynM4mm_OMp-0wxFm99spj29NPWFX03VlQgH6YjNXjOJrm2Gd7C_k64k/exec';if(srvBase.indexOf('AKfycbyQTd4Aoq8RpaSSJ7uSeGVGB6lfjBOgFICGlYb16BvD33W37W91sqmCFnC8_4KCsgwF')>=0){fetch(oldDb+'?action=login&username='+encodeURIComponent(raw)+'&password='+encodeURIComponent(p)).then(function(r2){return r2.json()}).then(function(d2){if(d2&&d2.ok){masukDariWeb(raw,p,d2);return}alert('Login web: '+msg+'\n\nKalau akun lu baru dibuat di web verifikasi, daftar ulang di web verifikasi lalu login lagi dengan username + PIN yg sama.');loginLokal()}).catch(function(){alert('Login web: '+msg);loginLokal()});return}alert('Login web: '+msg);loginLokal()}).catch(function(){alert('Web / database ga bisa dihubungi (cek internet / Apps Script belum di-Deploy ulang). Coba login lokal dulu...');loginLokal()});return}
+function login(){var raw=document.getElementById('u').value.trim();var p=document.getElementById('p').value;var srv=getServerUrl();if(srv){var srvBase=srv.replace(/\/$/,'');fetch(srvBase+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:raw,password:p})}).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){masukDariWeb(raw,p,d);return}if(d&&d.ok===false&&srvBase.indexOf('script.google.com')===-1){alert('Login web: '+(d.message||'Username / PIN salah di database web'));loginLokal();return}return fetch(srvBase+(srvBase.indexOf('?')>=0?'&':'?')+'action=login&username='+encodeURIComponent(raw)+'&password='+encodeURIComponent(p)).then(function(r2){return r2.json()}).then(function(d2){if(d2&&d2.ok){masukDariWeb(raw,p,d2);return}alert('Login web: '+((d2&&d2.message)||'Username / PIN salah di database web'));loginLokal()})}).catch(function(){fetch(srvBase+(srvBase.indexOf('?')>=0?'&':'?')+'action=login&username='+encodeURIComponent(raw)+'&password='+encodeURIComponent(p)).then(function(r2){return r2.json()}).then(function(d2){if(d2&&d2.ok){masukDariWeb(raw,p,d2);return}alert('Login web: '+((d2&&d2.message)||'Username / PIN salah di database web'));loginLokal()}).catch(function(){alert('Web / database ga bisa dihubungi, coba login lokal dulu...');loginLokal()})});return}loginLokal()}
 function loginLokal(){try{var raw=document.getElementById('u').value.trim();var p=document.getElementById('p').value;if(!document.getElementById('setuju').checked){alert('Centang dulu Syarat & Ketentuan!');return}if(!raw||!p){alert('Isi Username + PIN dulu!');return}var u=cariUserLogin(raw);if(!u){alert('Username "'+raw+'" GA KETEMU! Cek lagi hurufnya. Akun yang ada: BLUES / staff / admin / ALBY');return}if(DB.users[u].pass!==p){alert('PIN SALAH buat akun '+u+'!');return}if(DB.users[u].loginLockUntil&&DB.users[u].loginLockUntil>Date.now()){alert('⛔ AKUN '+u+' DIKUNCI! Gara-gara ngirim DM yang melanggar (ejekan / data pribadi).\nGa bisa login sampe: '+new Date(DB.users[u].loginLockUntil).toLocaleString('id-ID')+'\nSabar ya, abis itu bisa login lagi.');return}if(DB.users[u].loginLockUntil&&DB.users[u].loginLockUntil<=Date.now()){DB.users[u].loginLockUntil=0;DB.users[u].violating=false;if(DB.dmModerasi)DB.dmModerasi[u]={count:0};save();}var r=DB.users[u].role;if(DB.maintenance&&['vip','immortal','super corn','member'].indexOf(r)>=0){updateMaintUI();alert('APK LAGI MAINTENANCE! Member belum bisa login. Minta DEV matiin maintenance dulu.');return}if(r!=='dev'&&DB.users[u].exp&&DB.users[u].exp<Date.now()){alert('EXP HABIS! Akun '+u+' udah expired. Minta DEV perpanjang dulu.');return}cur=u;simpanSesiLogin();applyKota();show('chat')}catch(e){alert('Login error: '+e.message+' - Coba tutup APK-nya total lalu buka lagi.')}}
 function buatAkunPengurus(rb){if(role()!=='dev'){alert('Cuma DEV!');return}var nama=document.getElementById('buatUserNama').value.trim().toUpperCase();var pass=document.getElementById('buatUserPass').value.trim();if(!nama||!pass){alert('Isi username + password dulu!');return}if(DB.users[nama]){alert('Username udah ada!');return}var nomorBaru=nomorBaruSess();DB.users[nama]={pass:pass,role:rb,exp:Date.now()+(rb==='member'?15:30)*864e5,ava:'',sess:buatSessBaru(nomorBaru),saldo:0,phone:'+62 800-0000-000'};save();if(rb==='member'){try{fetch(getServerUrl()+'?action=register&username='+encodeURIComponent(nama)+'&password='+encodeURIComponent(pass)+'&expDays=15').catch(function(){})}catch(e){}}renderExpList();renderUsers();document.getElementById('buatUserNama').value='';document.getElementById('buatUserPass').value='';alert('Berhasil! Akun '+nama+' ('+rb.toUpperCase()+') dibuat.'+(rb==='member'?'\nJuga kesimpen di database web - bisa login dari HP mana aja.':'' )+'\nAkun ke-'+nomorUrutDariKey(DB.users[nama].sess)+'\nSession Key: '+DB.users[nama].sess)}
 function logout(){hapusSesiLogin();keluarChat();BOT_SUDAH_SAPA=false;cur=null;show('login')}
@@ -648,9 +648,9 @@ var FB_ONLINE={};var FB_CHAT_URL='https://bluvchat-default-rtdb.firebaseio.com/a
 setInterval(function(){ try{ syncOnlineFB(); }catch(e){} },8000);
 var FB_CHAT_MSGS_URL='https://bluvchat-default-rtdb.firebaseio.com/alyachan_chat.json';
 var _pushingChat=false, _pullingChat=false;
-function pushChatFB(){ if(_pushingChat) return; _pushingChat=true; try{ fetch(FB_CHAT_MSGS_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(DB.chat.slice(-100))}).catch(function(){}).finally(function(){ _pushingChat=false; }); }catch(e){ _pushingChat=false; } }
-function pullChatFB(){ if(_pullingChat) return; _pullingChat=true; try{ fetch(FB_CHAT_MSGS_URL).then(function(r){return r.json();}).then(function(j){ if(Array.isArray(j) && j.length){ var seen={}; var merged=[]; j.concat(DB.chat).forEach(function(c){ var k=(c.user||'')+'|'+(c.text||'')+'|'+(c.time||''); if(!seen[k]){ seen[k]=1; merged.push(c); } }); merged=merged.slice(-100); var oldLen=DB.chat.length; DB.chat=merged; if(DB.chat.length!==oldLen){ save(); } try{ renderChat(); }catch(e){} } }).catch(function(){}).finally(function(){ _pullingChat=false; }); }catch(e){ _pullingChat=false; } }
-setInterval(function(){ try{ pullChatFB(); }catch(e){} },4000);
+function pushChatFB(){var m=DB.chat&&DB.chat.length?DB.chat[DB.chat.length-1]:null;if(!m)return;if(m._fbPushed)return;if(!m._id)m._id=Date.now()+'_'+Math.floor(Math.random()*99999)+'_'+(cur||'anon');m._fbPushed=1;try{save()}catch(e){}try{fetch(FB_CHAT_MSGS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(function(){m._fbPushed=0})}catch(e){m._fbPushed=0}}
+function pullChatFB(){if(_pullingChat)return;_pullingChat=true;try{fetch(FB_CHAT_MSGS_URL).then(function(r){return r.json()}).then(function(j){var arr=[];if(Array.isArray(j))arr=j;else if(j&&typeof j==='object'){var ks=Object.keys(j).sort();ks.forEach(function(k){var v=j[k];if(v&&typeof v==='object'){if(!v._id)v._id=k;arr.push(v)}})}if(arr.length){var seen={};var merged=[];(arr.concat(DB.chat)).forEach(function(c){var k=c._id||((c.user||'')+'|'+(c.text||'')+'|'+(c.time||''));if(!seen[k]){seen[k]=1;merged.push(c)}});merged=merged.slice(-100);var oldLen=DB.chat.length;DB.chat=merged;if(DB.chat.length!==oldLen){try{save()}catch(e){}}try{renderChat()}catch(e){}}}).catch(function(){}).finally(function(){_pullingChat=false})}catch(e){_pullingChat=false}}
+setInterval(function(){ try{ pullChatFB(); }catch(e){} },3000); setTimeout(function(){ try{ pullChatFB(); }catch(e){} },800);
 try{ if(!window._kirimChatWrapped){ window._kirimChatWrapped=true; var _kirimOrig=kirimChat; kirimChat=function(){ var r=_kirimOrig(); try{ pushChatFB(); }catch(e){} return r; }; } }catch(e){}
 function renderChat(){var box=document.getElementById('chatBox');if(!box)return;var on={};var now=Date.now();if(DB.online)for(var k in DB.online){if(now-DB.online[k]<5*60*1000)on[k]=1}if(window.FB_ONLINE)for(var fk in FB_ONLINE){if(now-FB_ONLINE[fk]<5*60*1000)on[fk]=1}DB.chat.forEach(function(c){if(!c.sys)on[c.user]=1});var el=document.getElementById('chatOnline');if(el)el.innerText=Object.keys(on).length+' online';var el2=document.getElementById('chatOnlineList');if(el2)el2.innerText='Online: '+(Object.keys(on).join(', ')||'-');if(!DB.chat.length){box.innerHTML='<p style="text-align:center;color:#e5e7eb;font-family:monospace">Belum ada chat</p>';return}box.innerHTML=DB.chat.map(function(c,i){if(c.sys)return '<div class="chatSys'+(c.bot?' bot':'')+'">'+escHtml(c.text)+'</div>';var isMe=c.user===cur;var rc=DB.users[c.user]?DB.users[c.user].role:'member';var ava=DB.users[c.user]&&DB.users[c.user].ava;var avaHtml=ava?'<img src="'+ava+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover">':'<div class="chatAva">'+(c.user==='ALYABOT'?'🤖':c.user.charAt(0).toUpperCase())+'</div>';var tag=getTitlesHTML(c.user,rc);return '<div class="chatRow '+(isMe?'me':'other')+'">'+avaHtml+'<div style="max-width:78%"><div class="chatName">'+escHtml(c.user)+' '+tag+' '+getCheck(c.user,rc)+'</div><div class="chatBubble">'+escHtml(c.text)+'<div class="chatMeta">'+escHtml(c.time||'')+'</div><span class="chatLike" onclick="likeChat('+i+')">❤️ '+(c.likes||0)+'</span></div></div></div>'}).join('');box.scrollTop=box.scrollHeight}
 function likeChat(i){DB.chat[i].likes=(DB.chat[i].likes||0)+1;save();renderChat()}
@@ -1270,7 +1270,7 @@ var _rhFilm=renderHasil;renderHasil=function(){_rhFilm();var has=document.getEle
 var NB_BASE='https://bluvchat-default-rtdb.firebaseio.com/alyachan_nobar2/';
 var NOBAR={film:null,host:'',playing:true,t:0,ts:0};
 var NOBAR_KODE='';
-var NOBAR_LINK_BASE='';
+var NOBAR_LINK_BASE='https://warm-beijinho-c9b4d6.netlify.app/ALYACHAN.html';
 var NB_LAST_CHAT='',NB_TIME=0,NB_STATE=-1,NB_API=false,NB_CUR_ID='',NB_LAST_SEND=0,NB_BUSY=false;
 function nbUser(){return String(cur||'Anon').replace(/[.$#\[\]\/]/g,'_')}
 function nbRoomUrl(k){return NB_BASE+(k||NOBAR_KODE)+'/room.json'}
@@ -1280,13 +1280,16 @@ function nbStatus(t){var el=document.getElementById('nobarStatus');if(el)el.inne
 function nbHost(){return !!cur&&NOBAR.host===cur}
 function buatKodeNobar(){var ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';var k='';for(var i=0;i<6;i++)k+=ch[Math.floor(Math.random()*ch.length)];return k}
 function tampilKodeNobar(){var el=document.getElementById('nobarKode');if(el)el.innerText=NOBAR_KODE||'------'}
-function nbParseKode(t){t=String(t||'').trim();var m=t.match(/nobar=([A-Za-z0-9]{4,10})/i);if(m)return m[1].toUpperCase();return t.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function nbParseKode(t){t=String(t||'').trim();if(!t)return '';var m=t.match(/nobar=([A-Za-z0-9]{4,10})/i);if(m)return m[1].toUpperCase();m=t.toUpperCase().match(/KODE(?:\s+ROOM)?\s*[:\-]?\s*([A-Z0-9]{4,10})/);if(m)return m[1];m=t.toUpperCase().match(/ROOM\s*[:\-]?\s*([A-Z0-9]{4,10})/);if(m)return m[1];var bersih=t.toUpperCase().replace(/[^A-Z0-9\s]/g,' ').trim();var parts=bersih.split(/\s+/);if(parts.length===1)return parts[0].slice(0,10);for(var i=parts.length-1;i>=0;i--){if(/^[A-Z2-9]{6}$/.test(parts[i]))return parts[i]}return bersih.replace(/[^A-Z0-9]/g,'').slice(0,10)}
 function nbLink(){var base=NOBAR_LINK_BASE;if(!base&&/^https?:$/.test(location.protocol)&&location.hostname!=='appassets.androidplatform.net'&&location.hostname!=='localhost'){base=location.origin+location.pathname}return base?base+'?nobar='+NOBAR_KODE:''}
-function nobarBagikan(){if(!NOBAR_KODE){alert('Buat room dulu atau gabung ke room.');return}var link=nbLink();var teks='Ayo nobar di ALYACHAN! 🎬\nKode room: '+NOBAR_KODE+'\nBuka app → Musik → NOBAR → tempel kode itu → Gabung.'+(link?'\nAtau langsung buka: '+link:'');if(navigator.share){navigator.share({text:teks}).catch(function(){})}else{try{navigator.clipboard.writeText(teks).then(function(){alert('Ajakan nobar ke-copy!\n\n'+teks)}).catch(function(){prompt('Copy teks ini:',teks)})}catch(e){prompt('Copy teks ini:',teks)}}}
+
+function nobarQRLink(){var l='';try{l=nbLink()}catch(e){}if(!l&&NOBAR_KODE)l='https://warm-beijinho-c9b4d6.netlify.app/ALYACHAN.html?nobar='+NOBAR_KODE;return l}
+function tampilQRNobar(){if(!NOBAR_KODE){alert('Buat room dulu atau gabung ke room.');return}var link=nobarQRLink();var img=document.getElementById('nobarQRImg');var wrap=document.getElementById('nobarQRWrap');var kk=document.getElementById('nobarQRKode');if(kk)kk.innerText=NOBAR_KODE;if(img)img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(link);if(wrap)wrap.style.display='block';try{wrap.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}
+function nobarBagikan(){if(!NOBAR_KODE){alert('Buat room dulu atau gabung ke room.');return}var link=nbLink();var teks='Ayo nobar di ALYACHAN! 🎬\nKode room: '+NOBAR_KODE+'\nLink: '+(link||('https://warm-beijinho-c9b4d6.netlify.app/ALYACHAN.html?nobar='+NOBAR_KODE))+'\nCara gabung: buka app → Musik → NOBAR → tempel KODE di atas aja → Gabung.';if(navigator.share){navigator.share({text:teks}).catch(function(){})}else{try{navigator.clipboard.writeText(teks).then(function(){alert('Ajakan nobar ke-copy!\n\n'+teks)}).catch(function(){prompt('Copy teks ini:',teks)})}catch(e){prompt('Copy teks ini:',teks)}}}
 function nbTulisRoom(full){return fetch(nbRoomUrl(),{method:full?'PUT':'PATCH',body:JSON.stringify(NOBAR)}).then(function(r){if(!r.ok)throw 0})}
 function nobarBuatRoom(){if(!cur){alert('Login dulu.');return}if(NB_BUSY)return;NB_BUSY=true;var k=buatKodeNobar();var old=NOBAR_KODE;NOBAR_KODE=k;NOBAR={film:null,host:cur,playing:true,t:0,ts:Date.now(),kode:k};nbTulisRoom(true).then(function(){NB_BUSY=false;nbMulai()}).catch(function(){NB_BUSY=false;NOBAR_KODE=old;tampilKodeNobar();nbStatus('Gagal bikin room. Cek koneksi.')})}
-function gabungNobarKode(kode,diam){var inp=document.getElementById('nobarKodeInput');var k=nbParseKode(kode!==undefined?kode:(inp?inp.value:''));if(!k){if(!diam)alert('Masukin kode room dulu!');return}if(!cur){alert('Login dulu.');return}nbStatus('Nyari room '+k+'...');fetch(nbRoomUrl(k)).then(function(r){return r.json()}).then(function(j){if(!j||!j.host){nbStatus('Room '+k+' nggak ketemu. Cek kodenya.');if(!diam)alert('Room '+k+' nggak ketemu.');try{if(localStorage.getItem('aly_nobar_kode')===k)localStorage.removeItem('aly_nobar_kode')}catch(e){}return}NOBAR_KODE=k;NOBAR=j;NB_LAST_CHAT='';if(inp)inp.value='';nbMulai()}).catch(function(){nbStatus('Gagal konek. Cek koneksi lalu coba lagi.')})}
-function nbMulai(){try{localStorage.setItem('aly_nobar_kode',NOBAR_KODE)}catch(e){}tampilKodeNobar();nbStatus('Di room '+NOBAR_KODE+' • Host: '+(NOBAR.host||'-')+(nbHost()?' (lu)':''));renderNobar();pullNobarChat();nbPresence();nbTick()}
+function gabungNobarKode(kode,diam){var inp=document.getElementById('nobarKodeInput');var k=nbParseKode(kode!==undefined?kode:(inp?inp.value:''));if(!k||k.length<4||k.length>10){nbStatus('Kode INVALID — tempel kode 6 huruf/angka, contoh: ABC123. Jangan tempel teks lain.');if(!diam)alert('Kode INVALID!\n\nTempel KODE-nya aja, contoh: ABC123\nBoleh juga tempel link lengkapnya.\nJangan tempel teks share yang panjang.');return}if(!cur){alert('Login dulu sebelum gabung nobar.');return}nbStatus('Nyari room '+k+'...');fetch(nbRoomUrl(k)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.host){nbStatus('Room '+k+' ga ketemu — host belum bikin room / kode salah / host pake APK lama. Minta host bikin room baru & kirim kode baru.');if(!diam)alert('Room '+k+' ga ketemu.\n\nKemungkinan:\n1. Host belum pencet Buat Room Baru\n2. Kode salah ketik\n3. Host masih pake APK lama (belum update)');try{if(localStorage.getItem('aly_nobar_kode')===k)localStorage.removeItem('aly_nobar_kode')}catch(e){}return}NOBAR_KODE=k;NOBAR=j;NB_LAST_CHAT='';if(inp)inp.value='';nbMulai()}).catch(function(){nbStatus('Gagal konek ke database nobar. Cek internet, terus coba lagi.')})}
+function nbMulai(){try{if(NOBAR_KODE){var _qi=document.getElementById('nobarQRImg');var _qk=document.getElementById('nobarQRKode');if(_qk)_qk.innerText=NOBAR_KODE;if(_qi&&document.getElementById('nobarQRWrap').style.display!=='none')_qi.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(nobarQRLink())}}catch(e){}try{localStorage.setItem('aly_nobar_kode',NOBAR_KODE)}catch(e){}tampilKodeNobar();nbStatus('Di room '+NOBAR_KODE+' • Host: '+(NOBAR.host||'-')+(nbHost()?' (lu)':''));renderNobar();pullNobarChat();nbPresence();nbTick()}
 function masukNobar(){if(!cur)return;if(NOBAR_KODE){tampilKodeNobar();nbTick();return}var sk='';try{sk=localStorage.getItem('aly_nobar_kode')||''}catch(e){}if(sk)gabungNobarKode(sk,true)}
 function mulaiNobar(it){if(!it)return;if(!cur){alert('Login dulu.');return}if(!NOBAR_KODE){var k=buatKodeNobar();NOBAR_KODE=k;NOBAR={film:it,host:cur,playing:true,t:0,ts:Date.now(),kode:k};nbTulisRoom(true).then(function(){nbMulai()}).catch(function(){NOBAR_KODE='';tampilKodeNobar();nbStatus('Gagal bikin room. Cek koneksi.')});return}if(!nbHost()){alert('Cuma HOST ('+(NOBAR.host||'-')+') yang bisa pilih film. Lu bisa chat aja.');return}NOBAR.film=it;NOBAR.t=0;NOBAR.playing=true;NOBAR.ts=Date.now();nbTulisRoom(true).catch(function(){});renderNobar()}
 function renderNobar(){var f=document.getElementById('nobarPlayer');var j=document.getElementById('nobarJudul');var h=document.getElementById('nobarHost');if(h)h.innerText=NOBAR.host||'-';if(!NOBAR.film){if(j)j.innerText='Belum ada film. Cari film di bawah lalu pencet film-nya (cuma Host).';return}if(j)j.innerText=NOBAR.film.title||'NOBAR';if(f){var id=NOBAR.film.id||NOBAR.film.url||'';if(id&&id!==NB_CUR_ID){NB_CUR_ID=id;NB_API=false;NB_STATE=-1;NB_TIME=0;var src=NOBAR.film.type==='yt'?'https://www.youtube.com/embed/'+NOBAR.film.id+'?autoplay=1&rel=0&playsinline=1&enablejsapi=1':NOBAR.film.url;f.onload=function(){nbListen()};f.src=src}}}
@@ -1354,88 +1357,5 @@ var _storyBukaId=null;
 function bukaStory(id){ var st=(DB.stories||[]).find(function(x){return x.id===id;}); if(!st) return; _storyBukaId=id; var v=document.getElementById('storyViewer'); var med=document.getElementById('storyViewMedia'); if(st.type==='video') med.innerHTML='<video src="'+st.media+'" controls autoplay playsinline style="max-width:100%"></video>'; else med.innerHTML='<img src="'+st.media+'">'; document.getElementById('storyViewUser').innerText=st.user; document.getElementById('storyViewSisa').innerText=sisaStory(st.time); var av=DB.users&&DB.users[st.user]&&DB.users[st.user].ava; document.getElementById('storyViewAva').src=av||''; document.getElementById('storyDelBtn').style.display=(st.user===cur)?'block':'none'; v.classList.add('open'); }
 function tutupStory(){ var v=document.getElementById('storyViewer'); if(v) v.classList.remove('open'); var med=document.getElementById('storyViewMedia'); if(med) med.innerHTML=''; _storyBukaId=null; }
 function hapusStory(){ if(!_storyBukaId) return; if(!confirm('Hapus story ini?')) return; DB.stories=(DB.stories||[]).filter(function(x){return x.id!==_storyBukaId;}); if(typeof save==='function') save(); tutupStory(); renderStories(); }
-</script>
-
-<script>
-/* === FIX: suara background mati pas film jalan (nobar / film biasa) === */
-(function(){
-  var bgWasPlaying=false;
-  function bgVideo(){return document.getElementById('bgVideo');}
-  function filmAktif(){
-    try{
-      var nb=document.getElementById('nobarPlayer');
-      if(nb && nb.src && nb.src.indexOf('about:blank')<0 && nb.src.length>10) return true;
-      // film biasa = player YT lagi tampil + sumbernya film/nobar
-      var w=document.getElementById('ytPlayerWrap');
-      var f=document.getElementById('ytPlayer');
-      if(typeof SUMBER!=='undefined' && (SUMBER==='film'||SUMBER==='nobar') && w && w.style.display!=='none' && f && f.src && f.src.indexOf('about:blank')<0 && f.src.length>10) return true;
-      return false;
-    }catch(e){return false;}
-  }
-  function matikanBg(){
-    var v=bgVideo();
-    if(v){ try{ if(!v.paused) bgWasPlaying=true; v.pause(); }catch(e){} v.muted=true; }
-    var a=document.getElementById('audioMusik');
-    // musik MP3/YT jangan ikut bunyi bareng film — pause aja, ga auto-resume (biar user play manual)
-    try{ if(a && !a.paused) a.pause(); }catch(e){}
-    try{ if(typeof musikOn!=='undefined' && musikOn){ musikOn=false; if(typeof setStatus==='function') setStatus('PAUSED'); } }catch(e){}
-  }
-  function nyalakanBgLagi(){
-    var v=bgVideo();
-    if(!v) return;
-    // jangan nyalain kalau film masih jalan
-    if(filmAktif()) return;
-    try{
-      v.muted=false;
-      var pr=v.play();
-      if(pr && pr.catch) pr.catch(function(){ v.muted=true; v.play().catch(function(){}); });
-    }catch(e){}
-  }
-  // jaga tiap 600ms: kalau film jalan -> paksa bg mati, kalau film udah beres -> balikin bg
-  setInterval(function(){
-    try{
-      if(filmAktif()){ matikanBg(); }
-      else{
-        var v=bgVideo();
-        // cuma balikin kalau bg ke-pause gara-gara film & user lagi ga di tab film/nobar yg kosong
-        if(v && v.paused && v.style.display!=='none' && typeof SUMBER!=='undefined' && SUMBER!=='film' && SUMBER!=='nobar'){
-          // jangan balikin kalau musik lagi diputar (biar ga tabrakan sama musik)
-          var a=document.getElementById('audioMusik');
-          if(!a || a.paused) nyalakanBgLagi();
-        }
-      }
-    }catch(e){}
-  },600);
-  // pas film nobar dipilih / di-render -> langsung matikan bg
-  try{
-    var _rn=typeof renderNobar!=='undefined'?renderNobar:null;
-    if(_rn) renderNobar=function(){ var r=_rn.apply(this,arguments); matikanBg(); return r; };
-  }catch(e){}
-  try{
-    var _mn=typeof mulaiNobar!=='undefined'?mulaiNobar:null;
-    if(_mn) mulaiNobar=function(){ var r=_mn.apply(this,arguments); matikanBg(); return r; };
-  }catch(e){}
-  // pas film biasa diputar lewat playTrack -> matikan bg
-  try{
-    var _pt2=typeof playTrack!=='undefined'?playTrack:null;
-    if(_pt2) playTrack=function(i){ var r=_pt2.apply(this,arguments); try{ if(typeof SUMBER!=='undefined' && (SUMBER==='film'||SUMBER==='nobar')) matikanBg(); }catch(e){} return r; };
-  }catch(e){}
-  // pas keluar nobar / stop film -> balikin bg
-  try{
-    var _nk=typeof nobarKeluar!=='undefined'?nobarKeluar:null;
-    if(_nk) nobarKeluar=function(){ var r=_nk.apply(this,arguments); setTimeout(nyalakanBgLagi,400); return r; };
-  }catch(e){}
-  try{
-    var _ss=typeof setSumber!=='undefined'?setSumber:null;
-    if(_ss) setSumber=function(s){ var r=_ss.apply(this,arguments); if(s!=='film' && s!=='nobar') setTimeout(nyalakanBgLagi,400); else matikanBg(); return r; };
-  }catch(e){}
-  // cegah resumeBg() nyalain bg pas film lagi jalan
-  try{
-    var _rb=typeof resumeBg!=='undefined'?resumeBg:null;
-    if(_rb) resumeBg=function(){ if(filmAktif()){ matikanBg(); return; } return _rb.apply(this,arguments); };
-  }catch(e){}
-  window.__filmAktif=filmAktif;
-  window.__matikanBg=matikanBg;
-})();
 </script>
 </body></html>
